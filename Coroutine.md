@@ -8,7 +8,8 @@
     * Choose One effect
     * Discover effect
 * Alternative
- * Hand-crafted state machine
+  * Hand-crafted state machine
+  * Pass a functor/callback to acquire the additional action
 * Note
   * Coroutine saved state cannot be copied
     * So, the game state cannot be copied during a coroutine call
