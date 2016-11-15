@@ -2,8 +2,11 @@
  * https://blogs.msdn.microsoft.com/vcblog/2015/11/30/coroutines-in-visual-studio-2015-update-1/
  * http://www.crystalclearsoftware.com/soc/coroutine/coroutine/tutorial.html
 * Usage
- * Acquire additional action during a normal action 
-     * Choose One effect
+  * Acquire additional action during a normal action 
+    * Choose where to put minion
+    * Choose spell target
+    * Choose One effect
+    * Discover effect
 * Alternative
  * Hand-crafted state machine
 * Note
