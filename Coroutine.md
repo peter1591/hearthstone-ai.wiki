@@ -7,9 +7,9 @@
     * Choose spell target
     * Choose One effect
     * Discover effect
-* Alternative
+* Alternatives
   * Hand-crafted state machine
-  * Pass a functor/callback to acquire the additional action
+  * Pass a functor/callback to acquire additional action parameters
 * Note
   * Coroutine saved state cannot be copied
     * So, the game state cannot be copied during a coroutine call
@@ -19,3 +19,7 @@
  * And make it comparable
    * In the resumable functions...
      * All local variables influences engine/decisions should be on the state obejct
+* Final decision
+  * Pass a functor/callback to provide additional action parameters
+    * Coroutine needs to run on a separated stack, which might slow things down
+    * It's not really necessary to use the coroutines. We can do all stuffs using callbacks
