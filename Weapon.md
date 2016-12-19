@@ -12,6 +12,7 @@
   * Trigger event callbacks
     * https://www.youtube.com/watch?v=bPPVVr3Ohdc
 * A new step when resolve (i.e., after the outermost phase ends)
+  * http://hearthstone.gamepedia.com/Advanced_rulebook#Miscellaneous_weapon_information
   * Step: Weapon Update
   * do we need it?
 * Death check
