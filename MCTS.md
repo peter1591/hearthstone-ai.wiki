@@ -18,6 +18,8 @@
 * Idea: Do NOT construct a tree
   * Construct tree nodes
   * Each node has values to be used in the MCTS-Selection phase
+    * Reward
+    * Visiting counts
   * There's no edge between them
     * Since we need to find identical states after we conduct an action
   * Each node corresponds to an information set
