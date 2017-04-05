@@ -1,6 +1,7 @@
 * Battlecry
 ````````
 static auto GetSpecifiedTargets(Contexts::SpecifiedTargetGetter context) {
+	context.allow_no_target = false; // TODO: make sure is this necessary
 	return TargetsGenerator(context.player_).Targetable();
 }
 static void Battlecry(Contexts::OnPlay context) {
