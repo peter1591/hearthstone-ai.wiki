@@ -8,3 +8,18 @@ static void Battlecry(Contexts::OnPlay context) {
 		.Damage(context.card_ref_, 1);
 }
 ````````
+* Register event
+````
+static bool HandleEvent(state::CardRef self, state::Events::EventTypes::OnTurnStart::Context context) {
+	state::PlayerIdentifier owner = context.manipulate_.GetCard(self).GetPlayerIdentifier();
+	if (owner != context.manipulate_.Board().GetCurrentPlayerId()) return true;
+
+	if (context.manipulate_.GetRandom().Get(2) == 0) return true;
+	context.manipulate_.Hero(owner).DrawCard();
+	return true;
+}
+Card_EX1_557() {
+	RegisterEvent<MinionInPlayZone, NonCategorized_SelfInLambdaCapture,
+		state::Events::EventTypes::OnTurnStart>();
+}
+````
