@@ -1,4 +1,5 @@
 * Battlecry
+  * Need to exclude the playing card itself. The playing card is considered in play when called battlecry.
 ````````
 static auto GetSpecifiedTargets(Contexts::SpecifiedTargetGetter context) {
 	context.allow_no_target = false; // TODO: make sure is this necessary
