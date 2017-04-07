@@ -51,3 +51,23 @@ this->deathrattle_handler.Add([](FlowControl::deathrattle::context::Deathrattle 
 	SummonAt(context, context.player_, context.zone_pos_, Cards::ID_EX1_531);
 });
 ````
+* Spell
+````
+Card_EX1_277() {
+			onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& context) {
+				int damage = 0;
+				context.manipulate_
+					.Board()
+					.CalculateFinalDamageAmount(context.card_ref_, 3, &damage);
+
+				Targets targets = TargetsGenerator(context.player_).Enemy(context).Alive().GetInfo();
+				for (int i = 0; i < damage; ++i) {
+					state::CardRef target = context.manipulate_.GetRandomTarget(targets);
+					assert(target.IsValid());
+					context.manipulate_
+						.Character(target)
+						.ConductFinalDamage(context.card_ref_, 1);
+				}
+			});
+		}
+```
