@@ -45,3 +45,9 @@ Card_EX1_029() {
 	});
 }
 ````
+````
+this->deathrattle_handler.Add([](FlowControl::deathrattle::context::Deathrattle context) {
+	SummonAt(context, context.player_, context.zone_pos_, Cards::ID_EX1_531);
+	SummonAt(context, context.player_, context.zone_pos_, Cards::ID_EX1_531);
+});
+````
