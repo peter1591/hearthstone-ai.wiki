@@ -54,6 +54,7 @@ this->deathrattle_handler.Add([](FlowControl::deathrattle::context::Deathrattle 
 * Spell
 ````
 onplay_handler.SetSpecifyTargetCallback([](Contexts::SpecifiedTargetGetter const& context) {
+	context.allow_no_target = false;
 	return TargetsGenerator(context.player_).SpellTargetable().GetInfo();
 });
 onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& context) {
