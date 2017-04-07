@@ -36,3 +36,12 @@ Card_EX1_557() {
 		state::Events::EventTypes::OnTurnStart>();
 }
 ````
+* Deathrattle
+````
+Card_EX1_029() {
+	this->deathrattle_handler.Add([](FlowControl::deathrattle::context::Deathrattle context) {
+		context.manipulate_.Hero(context.player_.Opposite())
+			.Damage(context.card_ref_, 2);
+	});
+}
+````
