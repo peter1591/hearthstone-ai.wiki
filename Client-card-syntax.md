@@ -53,21 +53,13 @@ this->deathrattle_handler.Add([](FlowControl::deathrattle::context::Deathrattle 
 ````
 * Spell
 ````
-Card_EX1_277() {
-			onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& context) {
-				int damage = 0;
-				context.manipulate_
-					.Board()
-					.CalculateFinalDamageAmount(context.card_ref_, 3, &damage);
-
-				Targets targets = TargetsGenerator(context.player_).Enemy(context).Alive().GetInfo();
-				for (int i = 0; i < damage; ++i) {
-					state::CardRef target = context.manipulate_.GetRandomTarget(targets);
-					assert(target.IsValid());
-					context.manipulate_
-						.Character(target)
-						.ConductFinalDamage(context.card_ref_, 1);
-				}
-			});
-		}
+onplay_handler.SetSpecifyTargetCallback([](Contexts::SpecifiedTargetGetter const& context) {
+	return TargetsGenerator(context.player_).SpellTargetable().GetInfo();
+});
+onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& context) {
+	int spell_damage = context.manipulate_.Board().GetSpellDamage(context.player_);
+	state::CardRef target = context.GetTarget();
+	if (!target.IsValid()) return;
+	context.manipulate_.Character(target).Damage(context.card_ref_, 6 + spell_damage);
+});
 ```
