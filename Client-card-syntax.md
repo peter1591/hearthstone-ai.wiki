@@ -66,8 +66,7 @@ onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& 
 ````
 * Enrage
 ````
-template <typename Context>
-static auto GetEnrageTarget(Context&& context) {
+static auto GetEnrageTarget(FlowControl::aura::contexts::AuraGetTarget context) {
 	context.new_target = context.card_ref_;
 }
 Card_EX1_009() {
