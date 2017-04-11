@@ -63,7 +63,7 @@ onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& 
 	if (!target.IsValid()) return;
 	context.manipulate_.Character(target).Damage(context.card_ref_, 6 + spell_damage);
 });
-```
+````
 * Enrage
 ````
 template <typename Context>
