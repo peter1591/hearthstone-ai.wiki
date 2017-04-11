@@ -64,3 +64,13 @@ onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& 
 	context.manipulate_.Character(target).Damage(context.card_ref_, 6 + spell_damage);
 });
 ```
+* Enrage
+````
+template <typename Context>
+static auto GetEnrageTarget(Context&& context) {
+	context.new_target = context.card_ref_;
+}
+Card_EX1_009() {
+	Enrage<Card_EX1_009_Enchant>();
+}
+````
