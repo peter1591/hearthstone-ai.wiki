@@ -73,3 +73,15 @@ Card_EX1_009() {
 	Enrage<Card_EX1_009_Enchant>();
 }
 ````
+* Aura
+````
+ApplyFlagOnBoard context) {
+	context.manipulate_.Board().IncreaseMinionCostExtra(1);
+}
+static void AuraRemoveFrom(FlowControl::aura::contexts::AuraRemoveFlagFromBoard context) {
+	context.manipulate_.Board().DecreaseMinionCostExtra(1);
+}
+Card_EX1_616() {
+	BoardFlagAura<EmitWhenAlive>();
+}
+````
