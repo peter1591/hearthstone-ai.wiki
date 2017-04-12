@@ -75,7 +75,7 @@ Card_EX1_009() {
 ````
 * Aura
 ````
-ApplyFlagOnBoard context) {
+static void AuraApplyOn(FlowControl::aura::contexts::AuraAApplyFlagOnBoard context) {
 	context.manipulate_.Board().IncreaseMinionCostExtra(1);
 }
 static void AuraRemoveFrom(FlowControl::aura::contexts::AuraRemoveFlagFromBoard context) {
