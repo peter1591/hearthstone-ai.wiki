@@ -103,4 +103,18 @@ struct Card_DREAM_05e : public EventHookedEnchantment<Card_DREAM_05e, Attack<5>,
 		});
 	}
 };
+struct Card_DREAM_05 : public SpellCardBase<Card_DREAM_05> {
+	Card_DREAM_05() {
+		onplay_handler.SetSpecifyTargetCallback([](Contexts::SpecifiedTargetGetter const& context) {
+			*context.allow_no_target = false;
+			return TargetsGenerator(context.player_).Minion().SpellTargetable().GetInfo();
+		});
+		onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& context) {
+			FlowControl::enchantment::Enchantments::EventHookedEnchantment::AuxData aux_data;
+			aux_data.player = context.player_;
+			context.manipulate_.OnBoardMinion(context.GetTarget()).Enchant().AddEventHooked(
+				Card_DREAM_05e(), aux_data);
+		});
+	}
+};
 ````
