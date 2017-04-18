@@ -1,6 +1,6 @@
 Welcome to the hearthstone-ai wiki!
 
 
-TODD:
+TODO:
 
 * use UCB-TUNED formula
