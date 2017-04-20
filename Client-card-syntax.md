@@ -55,7 +55,8 @@ this->deathrattle_handler.Add([](FlowControl::deathrattle::context::Deathrattle 
 ````
 onplay_handler.SetSpecifyTargetCallback([](Contexts::SpecifiedTargetGetter const& context) {
 	*context.allow_no_target = false;
-	return TargetsGenerator(context.player_).SpellTargetable().GetInfo();
+	*context.target = TargetsGenerator(context.player_).SpellTargetable().GetInfo();
+	return true; // return false if card cannot be played
 });
 onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& context) {
 	int spell_damage = context.manipulate_.Board().GetSpellDamage(context.player_);
