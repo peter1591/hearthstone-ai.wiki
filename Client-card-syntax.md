@@ -85,6 +85,21 @@ Card_EX1_616() {
 	BoardFlagAura<EmitWhenAlive>();
 }
 ````
+````
+struct Card_CS2_222o : public Enchantment<Card_CS2_222o, Attack<1>, MaxHP<1>> {};
+struct Card_CS2_222 : public MinionCardBase<Card_CS2_222> {
+	static auto GetAuraTargets(FlowControl::aura::contexts::AuraGetTargets context) {
+		state::PlayerIdentifier player = context.manipulate_.GetCard(context.card_ref_).GetPlayerIdentifier();
+		TargetsGenerator(player)
+			.Ally(context).Minion() // friendly minions
+			.Exclude(context.card_ref_) // only apply on other
+			.GetInfo().Fill(context.manipulate_, context.new_targets);
+	}
+	Card_CS2_222() {
+		Aura<Card_CS2_222o, EmitWhenAlive, FlowControl::aura::kUpdateWhenMinionChanges>();
+	}
+};
+````
 * Event-hooked enchantments
 ````
 struct Card_DREAM_05e : public EventHookedEnchantment<Card_DREAM_05e, Attack<5>, MaxHP<5>> {
