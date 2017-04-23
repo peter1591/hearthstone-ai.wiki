@@ -123,7 +123,8 @@ struct Card_DREAM_05 : public SpellCardBase<Card_DREAM_05> {
 	Card_DREAM_05() {
 		onplay_handler.SetSpecifyTargetCallback([](Contexts::SpecifiedTargetGetter const& context) {
 			*context.allow_no_target_ = false;
-			return TargetsGenerator(context.player_).Minion().SpellTargetable().GetInfo();
+			*context.targets_ = TargetsGenerator(context.player_).Minion().SpellTargetable().GetInfo();
+			return true;
 		});
 		onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& context) {
 			FlowControl::enchantment::Enchantments::EventHookedEnchantment::AuxData aux_data;
