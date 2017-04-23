@@ -122,7 +122,7 @@ struct Card_DREAM_05e : public EventHookedEnchantment<Card_DREAM_05e, Attack<5>,
 struct Card_DREAM_05 : public SpellCardBase<Card_DREAM_05> {
 	Card_DREAM_05() {
 		onplay_handler.SetSpecifyTargetCallback([](Contexts::SpecifiedTargetGetter const& context) {
-			*context.allow_no_target = false;
+			*context.allow_no_target_ = false;
 			return TargetsGenerator(context.player_).Minion().SpellTargetable().GetInfo();
 		});
 		onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& context) {
