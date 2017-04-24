@@ -140,6 +140,7 @@ struct Card_DREAM_05 : public SpellCardBase<Card_DREAM_05> {
 
 	struct Card_EX1_294 : public SecretCardBase<Card_EX1_294> {
 		static bool HandleEvent(state::CardRef self, state::Events::EventTypes::AfterMinionPlayed::Context context) {
+			if (context.manipulate_.Board().GetCard(self).GetZone() != state::kCardZonePlay) return false;
 			state::Cards::Card const& self_card = context.manipulate_.Board().GetCard(self);
 			if (context.manipulate_.Board().GetCurrentPlayerId() == self_card.GetPlayerIdentifier()) return true;
 			context.manipulate_.Secret(self).Remove();
