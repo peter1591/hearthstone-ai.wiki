@@ -55,7 +55,7 @@ this->deathrattle_handler.Add([](FlowControl::deathrattle::context::Deathrattle 
 ````
 onplay_handler.SetSpecifyTargetCallback([](Contexts::SpecifiedTargetGetter const& context) {
 	*context.allow_no_target_ = false;
-	*context.target_ = TargetsGenerator(context.player_).SpellTargetable().GetInfo();
+	*context.targets_ = TargetsGenerator(context.player_).SpellTargetable().GetInfo();
 	return true; // return false if card cannot be played
 });
 onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& context) {
