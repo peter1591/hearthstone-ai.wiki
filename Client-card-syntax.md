@@ -143,3 +143,10 @@ struct Card_EX1_294 : public SecretCardBase<Card_EX1_294> {
 	}
 };
 ````
+* Notes
+````
+RegisterEvents<
+RegisteredEventType<InPlayZone, NonCategorized_SelfInLambdaCapture, state::Events::EventTypes::PrepareDamage>,
+RegisteredEventType<InPlayZone, NonCategorized_SelfInLambdaCapture, state::Events::EventTypes::PrepareDamage>
+>();
+````
