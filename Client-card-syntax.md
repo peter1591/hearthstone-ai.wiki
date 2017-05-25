@@ -5,7 +5,7 @@ static auto GetSpecifiedTargets(Contexts::SpecifiedTargetGetter context) {
 	*context.allow_no_target = false; // TODO: make sure is this necessary
 	return TargetsGenerator(context.player_).Targetable();
 }
-static void Battlecry(Contexts::OnPlay context) {
+static void Battlecry(Contexts::OnPlay const& context) {
 	state::CardRef target = context.GetTarget();
 	if (!target.IsValid()) return;
 	context.manipulate_.OnBoardCharacter(target)
@@ -16,7 +16,7 @@ static void Battlecry(Contexts::OnPlay context) {
 static auto GetSpecifiedTargets(Contexts::SpecifiedTargetGetter context) {
 	return TargetsGenerator(context.player_).Targetable();
 }
-static void Battlecry(Contexts::OnPlay context) {
+static void Battlecry(Contexts::OnPlay const& context) {
 	context.manipulate_.Character(context.GetTarget()).Heal(
 		context.card_ref_, 2);
 }
