@@ -1,7 +1,7 @@
 * Battlecry
   * Need to exclude the playing card itself. The playing card is considered in play when called battlecry.
 ````````
-tic bool GetSpecifiedTargets(Contexts::SpecifiedTargetGetter & context) {
+static bool GetSpecifiedTargets(Contexts::SpecifiedTargetGetter & context) {
 	context.SetOptionalTargets(context.player_).Ally().Minion();
 	return true;
 }
