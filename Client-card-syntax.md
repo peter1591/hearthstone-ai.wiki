@@ -1,15 +1,24 @@
 * Battlecry
   * Need to exclude the playing card itself. The playing card is considered in play when called battlecry.
 ````````
-static auto GetSpecifiedTargets(Contexts::SpecifiedTargetGetter context) {
-	*context.allow_no_target = false; // TODO: make sure is this necessary
-	return TargetsGenerator(context.player_).Targetable();
+tic bool GetSpecifiedTargets(Contexts::SpecifiedTargetGetter & context) {
+	context.SetOptionalTargets(context.player_).Ally().Minion();
+	return true;
 }
 static void Battlecry(Contexts::OnPlay const& context) {
 	state::CardRef target = context.GetTarget();
 	if (!target.IsValid()) return;
-	context.manipulate_.OnBoardCharacter(target)
-		.Damage(context.card_ref_, 1);
+	context.manipulate_.OnBoardMinion(target).Stealth(true);
+
+	state::CardRef card_ref = context.card_ref_;
+	context.manipulate_.AddEvent<state::Events::EventTypes::OnTurnStart>(
+		[card_ref](state::Events::EventTypes::OnTurnStart::Context context) {
+		state::PlayerIdentifier player = context.manipulate_.GetCard(card_ref).GetPlayerIdentifier();
+		if (context.manipulate_.Board().GetCurrentPlayerId() != player) return true;
+		if (context.manipulate_.GetCard(card_ref).GetZone() != state::kCardZonePlay) return false;
+		context.manipulate_.OnBoardMinion(card_ref).Stealth(false);
+		return false;
+	});
 }
 ````````
 ````
