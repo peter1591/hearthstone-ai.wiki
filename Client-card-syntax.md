@@ -67,9 +67,7 @@ onplay_handler.SetSpecifyTargetCallback([](Contexts::SpecifiedTargetGetter & con
 	return true; // return false if card cannot be played
 });
 onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& context) {
-	state::CardRef target = context.GetTarget();
-	if (!target.IsValid()) return;
-	context.manipulate_.OnBoardCharacter(target).Damage(context.card_ref_, 6);
+	context.manipulate_.OnBoardCharacter(context.GetTarget()).Damage(context.card_ref_, 6);
 });
 ````
 * Enrage
