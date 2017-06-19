@@ -31,8 +31,12 @@
   * Detect identity nodes in game tree
     * Use a hash table to detect identity node, and jump to that node in traversal
 * Implementation detail
-  * Information on **nodes**:
-    1. The **win rate** of simulations (through standard MCTS updates)
-    2. The **AMAF value**
-  * Information on **edges**
+  * Information on **one node**:
+    1. Total simulations passing through this node
+    2. Total wins of all simulations passing through this node
+    3. The **AMAF value**
+       * Maybe we can store this in another big table
+       * So we don't need to update so many nodes in back-propagation
+    4. The **RAVE weight**
+  * Information on **one edge**
     1. The **total playouts** which choose this action
