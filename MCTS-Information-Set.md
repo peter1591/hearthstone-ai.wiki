@@ -31,5 +31,7 @@
         * If not, we can just apply a **meta-action** to another player's tree
           * It finds the tree node with compatible game state
           * and step on it
+        * We have **transposition table** for each turn.
+          * Use that to find the correct tree node, and step on it.
   * Different states from the same tree node might
     * have different subsets of **available actions**
