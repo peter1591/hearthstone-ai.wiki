@@ -17,5 +17,19 @@
     * [PITFALL 1 ANSWER] Not necessary
       * Those **different game states** are identical from the player's view
       * The **3rd hand card** is **SURELY** the same across these game states
+    * [PITFALL 2] So we don't need to define those actions carefully?
+      * Actions like 'play the 3rd hand card' is good?
+    * [PITFALL 2 ANSWER] Still need to define it carefully
+      * Actions will be **projected** on another player's tree
+      * In ideal, another player knows the:
+        1. The card id is being played
+        2. The target
+        3. The choose one phase
+      * But, is this really necessary?
+        * If a player goes to toilet during another player's turn
+          * Does it harm for the player's playing strength?
+        * If not, we can just apply a **meta-action** to another player's tree
+          * It finds the tree node with compatible game state
+          * and step on it
   * Different states from the same tree node might
     * have different subsets of **available actions**
