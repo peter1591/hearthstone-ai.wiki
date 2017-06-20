@@ -10,7 +10,7 @@
 * Problems
   * Each tree node contains **several** different game states
   * These game states should share the same type of **available actions**
-* Pitfall 1
+* Discussion 1
   * Question: Need to define those actions **carefully**?
     * Actions like 'play the 3rd hand card' might **NOT BE GOOD**?
       * Since the **3rd hand card** is different across those different game states
@@ -18,7 +18,7 @@
   * Answer: Not necessary
     * Those **different game states** are identical from the player's view
     * The **3rd hand card** is **SURELY** the same across these game states
-* Pitfall 2
+* Discussion 2
   * Question: So we don't need to define those actions carefully?
     * Actions like 'play the 3rd hand card' is good?
     * Actions will be **projected** on another player's tree
