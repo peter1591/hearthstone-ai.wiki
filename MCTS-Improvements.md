@@ -6,3 +6,4 @@
   * Reference: Transpositions and Move Groups in Monte Carlo Tree Search
 * Move group
   * Reference: Transpositions and Move Groups in Monte Carlo Tree Search
+  * Reference: https://webdocs.cs.ualberta.ca/~mmueller/ps/GVanEyck-MoveGroups-Final.pdf
