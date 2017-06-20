@@ -30,3 +30,13 @@
   * A transposition table is shared among the subtree ST1
     * The actions in subtree ST1 are **ALL performed by the same player**
     * Create another transposition table when switched to another player
+* Discussions
+  * Does this help?
+    * The order of minion playing can be **detected**
+    * Many actions can be re-ordered without any difference. Those can all be **detected**
+  * Test game state equality with careful
+    * Game states contains minions' attack/hp/max-hp
+    * if an enchantment attached to a minion, but not modify its attack/hp/max-hp
+      * Maybe a event-hooked enchantment like 'draw a card when attacking'
+      * Or, deathrattles
+    * the equality test should be able to detect this
