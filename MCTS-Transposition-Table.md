@@ -26,6 +26,7 @@
     * The parent nodes are informative
   * Key idea:
     * We can detect identical states as long as they are **ALL performed by the same player**
+      * The opponent does not perform any action
 * Implementation
   * A transposition table is shared among the subtree ST1
     * The actions in subtree ST1 are **ALL performed by the same player**
