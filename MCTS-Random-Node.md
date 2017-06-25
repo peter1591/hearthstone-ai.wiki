@@ -68,4 +68,9 @@ If we consider a node corresponds to **a state**, such a state can be uniquely d
   * The second sub-action to apply
     * Exactly the same data structure
 
-We store such a state to a hash table, then step on the mapped node when a sub-action is applied
+### Store as a hash table?
+No, we cannot store as a hash table. Since we still need to apply UCB on valid tree nodes.
+
+Maintain a tree structure is a good idea.
+
+The question is, what information to be stored on edges?
