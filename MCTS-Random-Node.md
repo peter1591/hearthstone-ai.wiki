@@ -69,8 +69,48 @@ If we consider a node corresponds to **a state**, such a state can be uniquely d
     * Exactly the same data structure
 
 ### Store as a hash table?
-No, we cannot store as a hash table. Since we still need to apply UCB on valid tree nodes.
+No, we cannot store as a hash table. Since we still need to apply UCB only on valid tree nodes.
 
 Maintain a tree structure is a good idea.
 
 The question is, what information to be stored on edges?
+
+### Tree structure
+
+* [ROOT NODE] Main Action
+  * Edge: Play Card --> Node 1
+  * Edge: Attack --> Node 2
+  * Edge: Hero Power --> Node 3
+  * Edge: End Turn --> Node 4
+* Choose [Node 1] by UCB
+* [Node 1] Play Card
+  * Edge: Play 1st card --> Node 1-1
+  * Edge: Play 2nd card --> Node 1-2
+  * Edge: Play 3rd card --> Node 1-3
+* Choose [Node 1-2] by UCB
+* [Node 1-2] Play 2nd card
+  * Note: randomly choose 3 cards, then ask user to choose one of them
+  * Native design
+    * Edge: Choose from (A,B,C)
+    * Edge: Choose from (A,B,D)
+    * Edge: Choose from (A,C,D)
+    * Edge: Choose from (B,C,D)
+    * Number of edges: C(N,3)
+      * N = total random outcomes
+  * Another design: edges are the **Card IDs**
+    * Edge: Choose Card A --> Node 1-2-1
+    * Edge: Choose Card B --> Node 1-2-2
+    * Edge: Choose Card C --> Node 1-2-3
+    * Edge: Choose Card D --> Node 1-2-4
+    * Number of edges: N
+      * N = total random outcomes
+  * Randomly choose A, B, and D to let user choose from
+  * Use UCB to choose from A, B, D
+    * That is, Node 1-2-1, 1-2-2, 1-2-4
+  * Requirement
+    * The search now **ONLY CARES THE CHOSEN CARD**
+      * The cards not chosen are not considered in the UCB selection
+      * Maybe a **regret value** to indicate the regret to not choose them?
+    * Any counter-example card?
+      * Tracking:
+        * Discard the other two cards
