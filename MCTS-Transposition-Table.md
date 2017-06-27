@@ -41,3 +41,6 @@
       * Maybe a event-hooked enchantment like 'draw a card when attacking'
       * Or, deathrattles
     * the equality test should be able to detect this
+    * Quick solution
+      * An enchantment count
+      * A deathrattle count
