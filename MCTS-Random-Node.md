@@ -113,12 +113,23 @@ The question is, what information to be stored on edges?
   * Randomly choose A, B, and D to let user choose from
   * Use UCB to choose from A, B, D
     * That is, Node 1-2-1, 1-2-2, 1-2-4
-  * Requirement
-    * The search now **ONLY CARES THE CHOSEN CARD**
-      * The cards not chosen are not considered in the UCB selection
-      * Maybe a **regret value** to indicate the regret to not choose them?
-      * Not necessary. If there truly has a **regret value**, it reflects after we choose another card.
-    * Any counter-example card?
-      * Tracking:
-        * After you choose a card, the other two cards are discarded.
-        * But, when we do simulation, the consequence of the card-discard will be considered
+
+
+* Analysis
+  * The search now **ONLY CARES THE CHOSEN CARD**?
+    * The cards not chosen are not considered in the UCB selection
+    * Maybe a **regret value** to indicate the regret to not choose them?
+    * Not necessary. If there truly has a **regret value**, it reflects after we choose another card.
+  * Any counter-example card?
+    * Tracking:
+      * After you choose a card, the other two cards are discarded.
+      * But, when we do simulation, the consequence of the card-discard will be considered
+* Conclusion
+  * The **edge** should contains all information user gathered for **decision**
+  * In the **choose-one** case
+    * The only information gathered is the **card ids of the choices**
+    * So, save the **card id** on the edges
+    * The game state is **not yet** changed
+    * BTW, if the game state changed before showing the options
+      * and the state change can be seen by user
+      * Then, the **edge** should contain the **board**, or at least the **difference of boards**
