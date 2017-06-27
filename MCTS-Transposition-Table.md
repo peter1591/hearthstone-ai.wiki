@@ -31,6 +31,7 @@
   * A transposition table is shared among the subtree ST1
     * The actions in subtree ST1 are **ALL performed by the same player**
     * Create another transposition table when switched to another player
+  * Implemented by a tree node addon
 * Discussions
   * Does this help?
     * The order of minion playing can be **detected**
