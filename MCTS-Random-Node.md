@@ -10,6 +10,12 @@ Then, we don't need to construct a node for those random actions
 
 Since we will implement node-sharing during a player's turn. And, the random actions are at the last of the path
 
+In detail, a hash table with
+  * Key: Board from current player's view
+  * Value: TreeNode*
+
+Can be used to find the next tree node to step onto it.
+
 ## Case 2	
 If the tree traversal of a main action is like:
   1. Choose main action (play card, attack, hero power, or end turn)
