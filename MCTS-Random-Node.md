@@ -117,6 +117,8 @@ The question is, what information to be stored on edges?
     * The search now **ONLY CARES THE CHOSEN CARD**
       * The cards not chosen are not considered in the UCB selection
       * Maybe a **regret value** to indicate the regret to not choose them?
+      * Not necessary. If there truly has a **regret value**, it reflects after we choose another card.
     * Any counter-example card?
       * Tracking:
-        * Discard the other two cards
+        * After you choose a card, the other two cards are discarded.
+        * But, when we do simulation, the consequence of the card-discard will be considered
