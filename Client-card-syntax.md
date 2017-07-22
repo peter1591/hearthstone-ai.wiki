@@ -63,7 +63,7 @@ this->deathrattle_handler.Add([](FlowControl::deathrattle::context::Deathrattle 
 * Spell
 ````
 onplay_handler.SetSpecifyTargetCallback([](Contexts::SpecifiedTargetGetter & context) {
-	context.SetRequiredTargets(context.player_).Minion();
+	context.SetRequiredSpellTargets(context.player_).Minion();
 	return true; // return false if card cannot be played
 });
 onplay_handler.SetOnPlayCallback([](FlowControl::onplay::context::OnPlay const& context) {
