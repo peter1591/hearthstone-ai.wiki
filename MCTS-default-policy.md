@@ -30,6 +30,6 @@
       * Prefer to attack the one s.t. attacker survives, defender dies.
 * Backup
   * Self-Character 1 can attack Opponent-Character 1
-    * and so on for self-character 1~8 and opponent character 1~8
+    * and so on for self-character 1-8 and opponent character 1-8
     * total 8*8=64 features
   * Self-Character 1 can attack Opponent-Character 1, attacker alive, defender die
