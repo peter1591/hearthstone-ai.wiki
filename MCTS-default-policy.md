@@ -15,38 +15,38 @@
   * Can use *predicates* to constraint the table
     * Example: chess piece is at a certain location
 * Hand-crafted predicates
+  * Force-select actions:
+    * If a character is attackable, choose to attack
+      * Rather than play a card, etc.
+      * Choose the attacker with highest HP
+    * If attack hero will make him/her died, attack hero
+      * If not, attack minion
+    * Choose a weaker defender
+      * Defender dies, attacker survives
+      * Choose the defender with highest attack
+    * Choose a defender with same strength
+      * Both attacker and defender died
+      * Choose the defender with highest attack
+    * Choose a stronger defender
+      * Attacker dies, defender survives
+      * Choose a defender with highest attack
+    * If a weapon is equipped, do not play a weapon card
   * Predicate: In main-action:
     * Actions:
       * Play a minion when owning <= 3 minions
       * Play a minion when owning >= 4 minions
-      * Attack
+      * Attack minion
+      * Attack hero
       * Hero power
       * End turn
     * Rationale: match the heuristic
       * *End-turn* should be chosen less likely then *play-card*, *attack*, and *hero-power*
       * *Hero-power* should be chosen less likely then *play-card*, and *attack*
-  * Predicate: choose card to play
-    * Actions:
-      * Play minion when have zero minion on board
-        * Repeat for 1 minion to 6 minions
-      * Play weapon when a weapon is equipped
-      * Play weapon when no weapon is equipped
-      * Play others
-    * Rationale:
-      * Prefer to play a minion (?)
-      * Prefer not to play a weapon when equipped
+      * Prefer to play a minion when not much minions
   * Predicate: choose target of a card with a particular card id
     * Actions:
       * Target an ally character
       * Target an enemy character
-  * Predicate: choose attacker
-    * Actions: choose the character *idx* to attack
-    * Note: Maybe no need for this type of bias. All character should attack if it's attackable.
-  * Predicate: choose defender
-    * Action: Given the attacker, choose the character *idx* to defend
-    * Rationale:
-      * Prefer to attack hero if it make him/her died.
-      * Prefer to attack the one s.t. attacker survives, defender dies.
 * Backup
   * Self-Character 1 can attack Opponent-Character 1
     * and so on for self-character 1-8 and opponent character 1-8
