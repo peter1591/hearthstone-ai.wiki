@@ -16,10 +16,29 @@
     * Example: chess piece is at a certain location
 * Hand-crafted predicates
   * Predicate: In main-action:
-    * Actions: play-card, attack, hero-power, end-turn
+    * Actions:
+      * Play a minion when owning <= 3 minions
+      * Play a minion when owning >= 4 minions
+      * Attack
+      * Hero power
+      * End turn
     * Rationale: match the heuristic
       * *End-turn* should be chosen less likely then *play-card*, *attack*, and *hero-power*
       * *Hero-power* should be chosen less likely then *play-card*, and *attack*
+  * Predicate: choose card to play
+    * Actions:
+      * Play minion when have zero minion on board
+        * Repeat for 1 minion to 6 minions
+      * Play weapon when a weapon is equipped
+      * Play weapon when no weapon is equipped
+      * Play others
+    * Rationale:
+      * Prefer to play a minion (?)
+      * Prefer not to play a weapon when equipped
+  * Predicate: choose target of a card with a particular card id
+    * Actions:
+      * Target an ally character
+      * Target an enemy character
   * Predicate: choose attacker
     * Actions: choose the character *idx* to attack
     * Note: Maybe no need for this type of bias. All character should attack if it's attackable.
