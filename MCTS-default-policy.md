@@ -47,6 +47,18 @@
     * Actions:
       * Target an ally character
       * Target an enemy character
+* TODO
+  * Refine definition of actions
+    * If we carefully define actions, we can use RAVE (rapid action value estimation) to enhance tree policy
+    * And use MAST (move-averaging sampling technique) to enhance default policy
+  * Use (Predicate-) Rapid Action Value Estimation
+    * http://ai.cs.unibas.ch/papers/theses/neidinger-bachelor-17-slides.pdf
+  * Ideas to redefine actions:
+    * A minion is stronger/same/weaker than n minions
+      * Or, just sum up the 'HP' and 'attack' to gain a rough idea how strong it is
+      * This is a total ordering. A rank can be used
+    * Hero health + armor
+    * Note: a game state can be seen/valued by the predicates which holds in that state
 * Backup
   * Self-Character 1 can attack Opponent-Character 1
     * and so on for self-character 1-8 and opponent character 1-8
