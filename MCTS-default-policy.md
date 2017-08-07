@@ -1,3 +1,24 @@
+# Goal
+
+Goal: think like an amateur player
+* End turn only when nothing can be done
+  * Tend to use up crystals
+* Prefer attack a weaker minion by a stronger minion
+  * Rules to choose the defender
+    * Attack the strongest minion (as long as attacker survives)
+    * Otherwise, attack the strongest minion
+    * Otherwise, attack hero
+* Play a spell only when it's effective
+  * need to categorize cards
+    * AOE cards, apply enhance on minion, deal damage
+    * TODO: sometimes effect depends on the target
+      * E.g., +2/+2 on friendly demon, otherwise deal 2 damage
+  * need to categorize game boars
+    * many opponent minions -> prefer to use an aoe
+
+# Online learning
+Some conclusions first. This method is probably more suitable for tasks if there are no static policy. For example, if opponent is with an aggro deck, the optimal policy for default playout is P1; if opponent is with a control deck, the optimal policy for default playout is P2. If policy P1 and P2 differs much, then this kind of online learning might be useful. However, in Hearthstone, this seems not to be the case. We're usually aims to achieve a *good* board status, which should be able to be approximated by a state-value function.
+
 * Survey
   * [Recent Advances in General Game Playing](https://www.hindawi.com/journals/tswj/2015/986262/)
   * Generalized Monte-Carlo Tree Search Extensions for General Game Playing
