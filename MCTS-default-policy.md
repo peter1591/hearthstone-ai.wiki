@@ -1,5 +1,5 @@
 # Goal
-Think like an amateur player
+Play like an amateur player
 * End turn only when nothing can be done
   * Tend to use up crystals
 * Prefer attack a weaker minion by a stronger minion
