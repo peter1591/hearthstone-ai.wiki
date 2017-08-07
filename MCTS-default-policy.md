@@ -31,6 +31,13 @@ Think like an amateur player
 * Analysis
   * [GOOD] Only needs the state-value function
   * [BAD] Need to enum over all posibilities
+* Learning
+  * Self play
+    * http://proceedings.mlr.press/v37/heinrich15.pdf
+    * Prioritized experience replay: https://arxiv.org/abs/1511.05952
+    * http://videolectures.net/rldm2015_silver_reinforcement_learning/
+  * Tensorflow (python): https://www.tensorflow.org/get_started/
+  * OpenNN: http://www.opennn.net/
 ## State-action function
 * Survey
   * Actor-critic framework
@@ -82,7 +89,9 @@ Think like an amateur player
 * Analysis
   * [GOOD] One forward-pass can get a good action
   * [BAD] Hard to train
-
+* Keywords
+  * Q learning
+  * SARSA
 # Online learning
 Some conclusions first. This method is probably more suitable for tasks if there are no suitable static policy (or, should not have one). For example, if opponent is playing an aggro deck, the optimal default policy is P1; if opponent is playing a control deck, the optimal default policy is P2. If policy P1 and P2 differs much, then this kind of online learning might be useful. However, in Hearthstone, this seems not to be the case. We're usually aims to achieve a *good* board status (at least at amateur level), which should be able to be approximated by a state-value function.
 
