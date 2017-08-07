@@ -80,8 +80,71 @@ Some conclusions first. This method is probably more suitable for tasks if there
       * This is a total ordering. A rank can be used
     * Hero health + armor
     * Note: a game state can be seen/valued by the predicates which holds in that state
-* Backup
-  * Self-Character 1 can attack Opponent-Character 1
-    * and so on for self-character 1-8 and opponent character 1-8
-    * total 8*8=64 features
-  * Self-Character 1 can attack Opponent-Character 1, attacker alive, defender die
+
+# Offline Learning
+## State-value function
+* Approximate the state-value function *Q(s)* by a (deep) neural network.
+* To decide an action in default policy
+  * Enum all possibilities, choose the best one.
+    * Enum over all playable cards, attackable characters
+    * Enum over all possible target, choose-one, etc.
+    * Only one of the random outcome is considered.
+  * Apply some rules to reduce the number of possibilities
+    * Force to attack if anyone is attackable
+    * End turn only if it's the only option
+    * Put minion randomly
+    * Choose attacker randomly
+* Analysis
+  * [GOOD] Only needs the state-value function
+  * [BAD] Need to enum over all posibilities
+## State-action function
+* Survey
+  * Actor-critic framework
+* Approximate the state-action function *Q(s,a)* by a (deep) neural network
+* This is the Q-function in Q-learning.
+* Actions
+  * The card-id of the playing card
+  * Choose which character to attack
+  * Choose which character to defend
+* Difficulties
+  * Only a small subset of actions is viable at anytime
+    * Hold in hand
+    * Have enough resource to play that card
+  * Need to categorize the playing card
+    * A minion
+    * A minion with aura
+    * An AOE spell card
+    * A healing spell card
+    * A damaging spell card
+    * Also consider target when deciding category:
+      * A card can be in different categories when targets differently
+      * E.g., +2/+2 on a friendly demon, otherwise deal 2 damage
+  * Maybe a different neural network for each sub-action
+    * One neural network to choose main-action: attack, play card, hero power, or end turn
+    * One neural network to choose attacker
+      * The optimal case is to coordinate several attacks to take down a big minion
+      * How to make this neural network that smart?
+    * One neural network to choose card to play
+      * A subnet N1 to extract a few features (say, 5) board
+        * Input: heros / minions stats
+      * A subnet N2 to extract features of playing card
+        * Input: card id / its target / choose-card
+          * Can this be trained effectively?
+        * Output: category the playing card
+          * An AOE, a enchant, or a damage spell
+      * A subnet N3 to give final decision
+        * Input: output of N1 and N2
+      * Need to loop over all possible targets?
+        * Since a card can be in different categories when targets differently
+      * How about choose-one callbacks?
+        * Loop over choose-one callbacks?
+        * Maybe another neural network to give the decision:
+          * Input: card id
+          * Output: decide which card to choose
+          * Still need a few subnets in the deep nerual network
+            * Subnet N1: extract features from board
+            * Subnet N2: categorize the card id
+            * Subnet N3: combine N1 and N2; produce final output
+* Analysis
+  * [GOOD] One forward-pass can get a good action
+  * [BAD] Hard to train
