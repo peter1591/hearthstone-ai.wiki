@@ -17,7 +17,7 @@ Goal: think like an amateur player
     * many opponent minions -> prefer to use an aoe
 
 # Online learning
-Some conclusions first. This method is probably more suitable for tasks if there are no static policy. For example, if opponent is with an aggro deck, the optimal policy for default playout is P1; if opponent is with a control deck, the optimal policy for default playout is P2. If policy P1 and P2 differs much, then this kind of online learning might be useful. However, in Hearthstone, this seems not to be the case. We're usually aims to achieve a *good* board status, which should be able to be approximated by a state-value function.
+Some conclusions first. This method is probably more suitable for tasks if there are no suitable static policy (or, should not have one). For example, if opponent is playing an aggro deck, the optimal default policy is P1; if opponent is playing a control deck, the optimal default policy is P2. If policy P1 and P2 differs much, then this kind of online learning might be useful. However, in Hearthstone, this seems not to be the case. We're usually aims to achieve a *good* board status (at least at amateur level), which should be able to be approximated by a state-value function.
 
 * Survey
   * [Recent Advances in General Game Playing](https://www.hindawi.com/journals/tswj/2015/986262/)
