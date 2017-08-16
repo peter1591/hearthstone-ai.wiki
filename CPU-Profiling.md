@@ -11,4 +11,9 @@ Integrated `gperftools` with gcc-7 makefile:
 Run the computation for a while, and gracefully exit. The result should be opened in a browser (or any other default program to open the svg file)
 
 # gperftools
+## Installation
+
+    sudo apt-get install google-perftools graphviz
+
+
 https://wiki.geany.org/howtos/profiling/gperftools
