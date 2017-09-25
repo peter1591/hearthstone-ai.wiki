@@ -69,9 +69,15 @@ A similar problem is to determine *opponent hand cards*:
 1. Played cards should be considered
 2. Mulligan strategy should be taken into account
 
-Is this the same as:
-1. Hand cards are hidden in opponent turn
-2. Before each turn, a *choose-one* menu to manually select hand card
+One big question is:
+> Do we have *same* strategy if two states are with different probability distribution of *opponent hand cards*
+
+Recalling that one tree node maps to one strategy, two states can map to the same node if and only if
+
+1. Same on-board features (i.e., minions, heroes, weapons, hero powers)
+2. Same probability distribution of *opponent secret cards*
+3. Same cards hold in hand
+4. (To be discussed) Same cards hold in opponent's hand
 
 ## Trade-off of Sample Count *N*
 The *number of sample count* for determined starting boards should be chosen with care.
