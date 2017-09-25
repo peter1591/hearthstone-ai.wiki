@@ -1,5 +1,14 @@
 # Background
-Hearthstone is a game with a lot of hidden information. This impacts several parts of the process, including board parsing, getting a deterministic starting board, MCTS with hidden information, etc.
+Hearthstone is a game with a lot of hidden information:
+
+1. Mulligan choices.
+2. Card orderings in deck. E.g., which card will be drawn next?
+3. Opponent's hand cards.
+4. Opponent's secrets.
+5. Several kinds of card effects. E.g., summon a random 5-cost minion.
+6. Etc.
+
+This impacts several parts of the process, including board parsing, getting a deterministic starting board, MCTS with hidden information, etc. This document explains them briefly, and propose methods to deal with.
 
 # Board Parsing
 We use the logging feature of Hearthstone game client to get the game state. When a card is hidden, the *card id* of the entity is an empty string (or, does not exist). The cards in hand and deck are all referring to the entity by its id.
