@@ -40,8 +40,34 @@ One idea is to *limit* the sample count. That is, we only sample, say 10, determ
 ## Concluded Sampling Process
 * Decide *N* to be the number of starting board.
 * Decide the distribution of opponent secrets.
-* Sample *N* determined board to be the starting boards.
+* Sample *N* determined boards to be the starting boards.
 
 # MCTS
 Use Multiple-Observer MCTS can handle hidden information. However, a big problem is, each determined board maps to a root node in opponent's game tree. If there are C(30,10) different combination of opponent's hand cards, then we will have C(30,10) root nodes, and we cannot share subtrees across these root nodes.
 We can try to share some information using techniques like **Episodic Information Capture and Reuse**. Or, just reduce the number of root nodes by limiting the number of sampled boards.
+
+## Trade-off of Sample Count *N*
+The *number of sample count* for determined starting boards should be chosen with care.
+
+Larger number of sample count leads to a *weaker opponent model*:
+1. Each root node of opponent tree maps to *one determined starting boards*
+2. The MCTS iterations are effectively spread over different starting boards
+3. Each opponent tree only covers *N*-th iterations.
+
+Smaller number of sample count leads to a *wrong probability distribution of hidden cards*:
+1. There are hidden cards in opponent's hand, which *mainly* determines what he/she will do in the next turn.
+2. If sample count *N* is too small, we cannot get a correct probability distribution of opponent's hand cards.
+3. This should includes the results of mulligan. If a card is with a higher probability to preserve, it should has a higher probability to be actually in opponent's hand.
+
+An example to choose sample count *N*:
+1. About 5000 iterations per second
+2. Think 60 seconds per turn.
+3. Total 300k iterations per turn.
+4. If we choose *N* to be 1000, then each opponent tree (mapping by a determined board) covers only 0.3k iterations.
+5. If we choose *N* to be 100, then each opponent tree covers 3k iterations.
+
+As one can see, the strength of opponent model is lowered down when the sample count is increased.
+
+## Improve Ideas
+The biggest problem is that, a determined board *maps* to one root node in opponent's tree. One way to deal with this is to *gather* several determined boards to one root node, providing that:
+1. These *gathered* determined starting boards are with the same *play strategy*.
