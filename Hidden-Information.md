@@ -69,6 +69,10 @@ A similar problem is to determine *opponent hand cards*:
 1. Played cards should be considered
 2. Mulligan strategy should be taken into account
 
+Is this the same as:
+1. Hand cards are hidden in opponent turn
+2. Before each turn, a *choose-one* menu to manually select hand card
+
 ## Trade-off of Sample Count *N*
 The *number of sample count* for determined starting boards should be chosen with care.
 
