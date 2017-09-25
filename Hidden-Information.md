@@ -54,7 +54,16 @@ One idea is to *limit* the sample count. That is, we only sample, say 10, determ
 
 # MCTS
 Use Multiple-Observer MCTS can handle hidden information. However, a big problem is, each determined board maps to a root node in opponent's game tree. If there are C(30,10) different combination of opponent's hand cards, then we will have C(30,10) root nodes, and we cannot share subtrees across these root nodes.
+
 We can try to share some information using techniques like **Episodic Information Capture and Reuse**. Or, just reduce the number of root nodes by limiting the number of sampled boards.
+
+## Strategy fusion across turns
+Idea:
+> Make choices using only *current board states* and *own hand cards*. Not using any history.
+
+One problem is to determine *opponent secret cards*:
+1. Opponent might play a specific secret cards, according to the board state *at that time*
+2. Maybe, record the probability distribution, and reflect this when *determining starting board*
 
 ## Trade-off of Sample Count *N*
 The *number of sample count* for determined starting boards should be chosen with care.
@@ -84,15 +93,14 @@ The biggest problem is that, a determined board *maps* to one root node in oppon
 
 ## Exclude Hand-Cards in Node
 Idea:
+> Strategy fusion: same strategy without regarding to hand cards.
 
-  Strategy fusion: same strategy without regarding to hand cards.
-
-In other word:
+Or, in other words:
 1. Your hand cards are always hidden.
-2. Choose a card to play like *choose-one* mechanism, with #-of-choices = #-of-hand-cards
-3. Choose battlecry target as usual
+2. Choose a card to play in a *choose-one* menu, with #-of-choices = #-of-hand-cards
+3. Choose battlecry target as usual (if any)
 
-This style basically rule out the *combo strategy* during one turn:
+This style basically rules out the *combo strategy* during one turn:
 1. Assume card A should be played if card B is also played in the same turn
 2. You see card A in the first *choose-one* menu. And played it
 3. But, in the second *choose-one* menu, card B might not be there.
