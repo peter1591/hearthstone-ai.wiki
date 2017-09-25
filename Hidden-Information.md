@@ -69,11 +69,6 @@ A similar problem is to determine *opponent hand cards*:
 1. Played cards should be considered
 2. Mulligan strategy should be taken into account
 
-## Need MO-MCTS?
-Advantage to use MO-MCTS:
-1. A separate tree for opponent
-2. Opponent makes decision only from information revealed to him/her.
-
 ## Trade-off of Sample Count *N*
 The *number of sample count* for determined starting boards should be chosen with care.
 
