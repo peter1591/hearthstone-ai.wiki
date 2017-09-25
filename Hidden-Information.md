@@ -10,6 +10,16 @@ Hearthstone is a game with a lot of hidden information:
 
 This impacts several parts of the process, including board parsing, getting a deterministic starting board, MCTS with hidden information, etc. This document explains them briefly, and propose methods to deal with.
 
+## Arena
+Arena play is very different from constructed play:
+
+1. (AI) needs to construct a deck by choosing cards
+2. Hard to guess opponent's hand & deck by what cards have been played
+
+If it's nearly impossible to guess opponent's hand & deck, maybe we can *exclude hand cards* in MCTS nodes.
+
+The rest discussions dealt with constructed play only.
+
 # Board Parsing
 We use the logging feature of Hearthstone game client to get the game state. When a card is hidden, the *card id* of the entity is an empty string (or, does not exist). The cards in hand and deck are all referring to the entity by its id.
 
@@ -71,3 +81,22 @@ As one can see, the strength of opponent model is lowered down when the sample c
 ## Improve Ideas
 The biggest problem is that, a determined board *maps* to one root node in opponent's tree. One way to deal with this is to *gather* several determined boards to one root node, providing that:
 1. These *gathered* determined starting boards are with the same *play strategy*.
+
+## Exclude Hand-Cards in Node
+Idea:
+
+  Strategy fusion: same strategy without regarding to hand cards.
+
+In other word:
+1. Your hand cards are always hidden.
+2. Choose a card to play like *choose-one* mechanism, with #-of-choices = #-of-hand-cards
+3. Choose battlecry target as usual
+
+This style basically rule out the *combo strategy* during one turn:
+1. Assume card A should be played if card B is also played in the same turn
+2. You see card A in the first *choose-one* menu. And played it
+3. But, in the second *choose-one* menu, card B might not be there.
+
+In a constructed play, this weakens the AI strength too much. Maybe good if playing aggro v.s. aggro.
+
+Even in an arena play, you still have synergy to play multiple cards in one turn. However, since opponent's card are nearly impossible to guess, maybe it's suitable for opponent.
