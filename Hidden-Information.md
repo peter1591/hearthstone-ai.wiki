@@ -77,7 +77,7 @@ Recalling that one tree node maps to one strategy, two states can map to the sam
 1. Same on-board features (i.e., minions, heroes, weapons, hero powers)
 2. Same probability distribution of *opponent secret cards*
 3. (Discussed below) Same cards hold in hand
-4. (To be discussed) Same cards hold in opponent's hand
+4. (Discussed below) Same cards hold in opponent's hand
 
 ### Exclude Own Hand-Cards in Node
 Idea:
