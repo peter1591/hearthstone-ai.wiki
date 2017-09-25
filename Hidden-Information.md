@@ -79,7 +79,7 @@ Recalling that one tree node maps to one strategy, two states can map to the sam
 3. (Discussed below) Same cards hold in hand
 4. (To be discussed) Same cards hold in opponent's hand
 
-### Exclude Hand-Cards in Node
+### Exclude Own Hand-Cards in Node
 Idea:
 > Strategy fusion: same strategy without regarding to hand cards.
 
@@ -96,6 +96,21 @@ This style basically rules out the *combo strategy* during one turn:
 In a constructed play, this weakens the AI strength too much. Maybe good if playing aggro v.s. aggro.
 
 Even in an arena play, you still have synergy to play multiple cards in one turn. However, since opponent's card are nearly impossible to guess, maybe it's suitable for opponent.
+
+### Exclude Opponent Hand Cards in Node
+It means, we perform same strategy under:
+
+1. Don't know which cards are already played by opponent
+2. Don't know which cards are preserved during mulligan
+
+But, we **do** take above two facts into consideration at **root node**. We just cannot do that during our tree node.
+
+If we do want to have a different strategy over the above two cases, we can map to a node by:
+
+1. Board feature (e.g., minions, heroes, weapons, hero powers)
+2. Own hand cards
+3. #-of-cards in opponent hand, which are **reserved in mulligan**
+4. List of opponent played cards
 
 ## Trade-off of Sample Count *N*
 The *number of sample count* for determined starting boards should be chosen with care.
