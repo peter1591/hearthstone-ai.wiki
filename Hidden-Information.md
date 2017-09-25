@@ -57,13 +57,22 @@ Use Multiple-Observer MCTS can handle hidden information. However, a big problem
 
 We can try to share some information using techniques like **Episodic Information Capture and Reuse**. Or, just reduce the number of root nodes by limiting the number of sampled boards.
 
-## Strategy fusion across turns
+## Reduce State Space
 Idea:
 > Make choices using only *current board states* and *own hand cards*. Not using any history.
 
 One problem is to determine *opponent secret cards*:
 1. Opponent might play a specific secret cards, according to the board state *at that time*
 2. Maybe, record the probability distribution, and reflect this when *determining starting board*
+
+A similar problem is to determine *opponent hand cards*:
+1. Played cards should be considered
+2. Mulligan strategy should be taken into account
+
+## Need MO-MCTS?
+Advantage to use MO-MCTS:
+1. A separate tree for opponent
+2. Opponent makes decision only from information revealed to him/her.
 
 ## Trade-off of Sample Count *N*
 The *number of sample count* for determined starting boards should be chosen with care.
