@@ -79,6 +79,24 @@ Recalling that one tree node maps to one strategy, two states can map to the sam
 3. Same cards hold in hand
 4. (To be discussed) Same cards hold in opponent's hand
 
+### Exclude Hand-Cards in Node
+Idea:
+> Strategy fusion: same strategy without regarding to hand cards.
+
+Or, in other words:
+1. Your hand cards are always hidden.
+2. Choose a card to play in a *choose-one* menu, with #-of-choices = #-of-hand-cards
+3. Choose battlecry target as usual (if any)
+
+This style basically rules out the *combo strategy* during one turn:
+1. Assume card A should be played if card B is also played in the same turn
+2. You see card A in the first *choose-one* menu. And played it
+3. But, in the second *choose-one* menu, card B might not be there.
+
+In a constructed play, this weakens the AI strength too much. Maybe good if playing aggro v.s. aggro.
+
+Even in an arena play, you still have synergy to play multiple cards in one turn. However, since opponent's card are nearly impossible to guess, maybe it's suitable for opponent.
+
 ## Trade-off of Sample Count *N*
 The *number of sample count* for determined starting boards should be chosen with care.
 
@@ -104,21 +122,3 @@ As one can see, the strength of opponent model is lowered down when the sample c
 ## Improve Ideas
 The biggest problem is that, a determined board *maps* to one root node in opponent's tree. One way to deal with this is to *gather* several determined boards to one root node, providing that:
 1. These *gathered* determined starting boards are with the same *play strategy*.
-
-## Exclude Hand-Cards in Node
-Idea:
-> Strategy fusion: same strategy without regarding to hand cards.
-
-Or, in other words:
-1. Your hand cards are always hidden.
-2. Choose a card to play in a *choose-one* menu, with #-of-choices = #-of-hand-cards
-3. Choose battlecry target as usual (if any)
-
-This style basically rules out the *combo strategy* during one turn:
-1. Assume card A should be played if card B is also played in the same turn
-2. You see card A in the first *choose-one* menu. And played it
-3. But, in the second *choose-one* menu, card B might not be there.
-
-In a constructed play, this weakens the AI strength too much. Maybe good if playing aggro v.s. aggro.
-
-Even in an arena play, you still have synergy to play multiple cards in one turn. However, since opponent's card are nearly impossible to guess, maybe it's suitable for opponent.
