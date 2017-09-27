@@ -134,6 +134,17 @@ An example to choose sample count *N*:
 
 As one can see, the strength of opponent model is lowered down when the sample count is increased.
 
+## More Words on Sample Count *N*
+The sample count *N* mentioned above cares only the process to determine the start board, to prevent an excess number of root nodes in MCTS.
+
+However, this issue happens across the entire MCTS tree. For example, when drawing a card from deck, the branching factor is typical 2x, assuming there are 2x cards in the deck.
+
+One way to deal with this problem, is to limit the number of possible **random sequences**, or effectively, limit the possible **random seeds**. In this case, only a limited random outcomes are considered, and we can calculate the expected strength of a particular random sequence:
+
+1. Assume we are expected to run X = 300k iterations per turn.
+2. Define the **number of random sequences** to be Y = 100
+3. Then, on average, each random outcome is iterated over X/Y = 3K times
+
 ## Improve Ideas
 The biggest problem is that, a determined board *maps* to one root node in opponent's tree. One way to deal with this is to *gather* several determined boards to one root node, providing that:
 1. These *gathered* determined starting boards are with the same *play strategy*.
